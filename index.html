@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Happy Father's Day</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --navy: #1a2744; --navy-dark: #0f1a30; --navy-mid: #243459;
+      --gold: #c9a84c; --gold-light: #e8c97a; --gold-pale: #f5e9c8; --cream: #fdf8f0;
+    }
+
+    html, body {
+      height: 100%; width: 100%;
+      overflow: hidden;
+      font-family: 'Cormorant Garamond', serif;
+      background: var(--navy-dark);
+    }
+
+    /* Dust */
+    .dust { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+    .dust span {
+      position: absolute; width: 2px; height: 2px; border-radius: 50%;
+      background: var(--gold-light); opacity: 0; animation: drift linear infinite;
+    }
+    @keyframes drift {
+      0% { transform: translateY(100vh); opacity: 0; }
+      10% { opacity: 0.5; } 90% { opacity: 0.2; }
+      100% { transform: translateY(-10vh) translateX(20px); opacity: 0; }
+    }
+
+    /* ── SLIDER CONTAINER ── */
+    .slider {
+      position: relative; z-index: 1;
+      width: 100%; height: 100%;
+      overflow: hidden;
+    }
+
+    .slides {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: transform 0.7s cubic-bezier(0.77, 0, 0.18, 1);
+    }
+
+    /* Each slide fills full screen */
+    .slide {
+      width: 100%;
+      min-height: 100vh;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 10% 8%;
+      position: relative;
+    }
+
+    /* ── SLIDE 1: Cover ── */
+    .slide-cover {
+      background: linear-gradient(150deg, var(--navy-mid) 0%, var(--navy) 55%, var(--navy-dark) 100%);
+    }
+    .slide-cover::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, rgba(201,168,76,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .c-ornament {
+      color: var(--gold); font-size: clamp(1.2rem, 4vw, 1.8rem);
+      letter-spacing: 0.4em; margin-bottom: 0.8em; opacity: 0.7;
+    }
+    .c-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 10vw, 5rem);
+      font-weight: 700; color: var(--cream); text-align: center; line-height: 1.1;
+    }
+    .c-title em {
+      display: block; font-style: italic; color: var(--gold-light);
+      font-size: 0.55em; font-weight: 400; margin-top: 0.2em;
+    }
+    .c-rule {
+      width: 40%; height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 1.2em auto;
+    }
+    .c-sub {
+      font-style: italic; font-size: clamp(0.9rem, 3.5vw, 1.2rem);
+      color: var(--gold-pale); text-align: center; opacity: 0.75; line-height: 1.7;
+    }
+    .c-hint {
+      position: absolute; bottom: 8%;
+      display: flex; flex-direction: column; align-items: center; gap: 0.4em;
+      color: var(--gold); font-size: clamp(0.6rem, 2.5vw, 0.8rem);
+      letter-spacing: 0.2em; text-transform: uppercase; opacity: 0.5;
+      animation: bounce 2s ease-in-out infinite;
+    }
+    .c-hint .arrow { font-size: 1.4em; }
+    @keyframes bounce {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    /* ── SLIDE 2: Bible Verse ── */
+    .slide-verse {
+      background: var(--cream);
+    }
+    .slide-verse::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at center, rgba(201,168,76,0.08) 0%, transparent 70%);
+    }
+
+    .slide-num {
+      position: absolute; top: 6%; right: 8%;
+      font-size: clamp(0.55rem, 2vw, 0.7rem);
+      letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--gold); opacity: 0.5;
+    }
+
+    .verse-big-quote {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(4rem, 15vw, 7rem);
+      color: var(--gold-light); line-height: 0.6;
+      margin-bottom: 0.4em; opacity: 0.25;
+      align-self: flex-start;
+    }
+    .verse-text {
+      font-family: 'Playfair Display', serif; font-style: italic;
+      font-size: clamp(1.1rem, 4.5vw, 1.5rem); color: var(--navy);
+      line-height: 1.8; text-align: center; margin-bottom: 0.6em;
+      position: relative; z-index: 1;
+    }
+    .verse-ref {
+      font-size: clamp(0.75rem, 3vw, 1rem); color: var(--gold);
+      letter-spacing: 0.1em; text-align: center;
+      position: relative; z-index: 1;
+    }
+    .verse-rule {
+      width: 50%; height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 1em auto; position: relative; z-index: 1;
+    }
+    .verse-note {
+      font-style: italic; font-size: clamp(0.7rem, 2.8vw, 0.9rem);
+      color: var(--navy); opacity: 0.45; text-align: center; line-height: 1.6;
+      position: relative; z-index: 1;
+    }
+
+    /* ── SLIDE 3: Quote ── */
+    .slide-quote {
+      background: linear-gradient(160deg, #f5f0e8 0%, var(--cream) 100%);
+    }
+
+    .qmark {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(4rem, 14vw, 6rem);
+      color: var(--gold-light); line-height: 0.6;
+      margin-bottom: 0.5em; opacity: 0.3;
+      align-self: flex-start;
+    }
+    .quote-text {
+      font-style: italic; font-size: clamp(0.95rem, 3.8vw, 1.25rem);
+      color: var(--navy); line-height: 1.9; text-align: center;
+      position: relative; z-index: 1;
+    }
+    .quote-rule {
+      width: 42%; height: 1px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 1.2em auto; position: relative; z-index: 1;
+    }
+    .quote-footer {
+      font-size: clamp(0.65rem, 2.5vw, 0.85rem); letter-spacing: 0.3em;
+      text-transform: uppercase; color: var(--gold); opacity: 0.65;
+      position: relative; z-index: 1;
+    }
+
+    /* ── DOTS indicator ── */
+    .dots {
+      position: fixed; right: 5%; top: 50%; transform: translateY(-50%);
+      display: flex; flex-direction: column; gap: 10px; z-index: 20;
+    }
+    .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: rgba(201,168,76,0.3);
+      transition: all 0.3s;
+    }
+    .dot.active {
+      background: var(--gold);
+      transform: scale(1.4);
+    }
+
+    /* Desktop: show book style instead */
+    @media (min-width: 700px) {
+      html, body { overflow: hidden; }
+
+      .dust { display: block; }
+
+      .slider { display: none; }
+
+      .book-wrap {
+        display: flex !important;
+        position: relative; z-index: 1;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+      }
+
+      .book-scene {
+        width: min(700px, 94vw);
+        height: min(460px, 64vw);
+        filter: drop-shadow(0 20px 60px rgba(0,0,0,0.7));
+        position: relative;
+      }
+      .book { position: relative; width: 100%; height: 100%; perspective: 3000px; }
+
+      .spread {
+        position: absolute; inset: 0;
+        display: flex; border-radius: 4px 6px 6px 4px; overflow: hidden;
+      }
+      .spread-left, .spread-right {
+        width: 50%; height: 100%;
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        padding: 7% 9%;
+      }
+      .spread-left {
+        border-radius: 4px 0 0 4px;
+        border-right: 1px solid rgba(201,168,76,0.25);
+        background: linear-gradient(to right, #f0ebe0, var(--cream));
+      }
+      .spread-right {
+        border-radius: 0 6px 6px 0;
+        background: linear-gradient(to left, #f0ebe0, var(--cream));
+      }
+      .spread-spine {
+        position: absolute; left: 50%; top: 0; width: 4px; height: 100%;
+        transform: translateX(-50%);
+        background: linear-gradient(to bottom, var(--gold-light), var(--gold), var(--gold-light));
+        z-index: 2; box-shadow: 0 0 14px rgba(201,168,76,0.5);
+      }
+
+      .d-verse-text {
+        font-family: 'Playfair Display', serif; font-style: italic;
+        font-size: clamp(0.8rem, 1.65vw, 1.06rem); color: var(--navy);
+        line-height: 1.85; text-align: center; margin-bottom: 0.5em;
+      }
+      .d-verse-ref { font-size: clamp(0.6rem, 1.1vw, 0.76rem); color: var(--gold); letter-spacing: 0.08em; text-align: center; }
+      .d-verse-rule { width: 55%; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); margin: 0.9em auto; }
+      .d-verse-note { font-style: italic; font-size: clamp(0.55rem, 0.98vw, 0.7rem); color: var(--navy); opacity: 0.45; text-align: center; line-height: 1.65; }
+      .d-qmark { font-family: 'Playfair Display', serif; font-size: clamp(1.8rem, 3.5vw, 2.8rem); color: var(--gold-light); line-height: 0.6; margin-bottom: 0.5em; opacity: 0.35; }
+      .d-quote-text { font-style: italic; font-size: clamp(0.6rem, 1.22vw, 0.83rem); color: var(--navy); line-height: 1.95; text-align: center; }
+      .d-quote-rule { width: 42%; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); margin: 0.9em auto; }
+      .d-quote-footer { font-size: clamp(0.46rem, 0.9vw, 0.64rem); letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); opacity: 0.6; }
+
+      .page-flip {
+        position: absolute; inset: 0;
+        transform-style: preserve-3d;
+        transform-origin: left center;
+        transition: transform 1.4s cubic-bezier(0.4, 0.0, 0.2, 1.0);
+        z-index: 10; cursor: pointer;
+      }
+      .page-flip.turning { transform: rotateY(-180deg); }
+      .page-front {
+        position: absolute; inset: 0;
+        backface-visibility: hidden; -webkit-backface-visibility: hidden;
+        background: linear-gradient(150deg, var(--navy-mid) 0%, var(--navy) 55%, var(--navy-dark) 100%);
+        border-radius: 4px 6px 6px 4px;
+        border: 1px solid rgba(201,168,76,0.22);
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        padding: 12%; overflow: hidden;
+      }
+      .page-front::before {
+        content: ''; position: absolute; top: 0; right: 0; width: 12%; height: 100%;
+        background: linear-gradient(to right, transparent, rgba(0,0,0,0.25));
+        pointer-events: none; z-index: 1;
+      }
+      .page-front::after {
+        content: ''; position: absolute; top: 0; left: 0; width: 6%; height: 100%;
+        background: linear-gradient(to right, rgba(0,0,0,0.3), transparent);
+        pointer-events: none; z-index: 1;
+      }
+      .page-back {
+        position: absolute; inset: 0;
+        backface-visibility: hidden; -webkit-backface-visibility: hidden;
+        transform: rotateY(180deg);
+        background: linear-gradient(to left, #ede8df 0%, var(--cream) 30%);
+        border-radius: 4px 6px 6px 4px; overflow: hidden;
+      }
+      .page-back::after {
+        content: ''; position: absolute; inset: 0;
+        background: linear-gradient(to right, rgba(0,0,0,0.18), transparent 40%);
+        pointer-events: none;
+      }
+
+      .d-c-ornament { color: var(--gold); font-size: clamp(1rem, 2.4vw, 1.7rem); letter-spacing: 0.4em; margin-bottom: 0.7em; opacity: 0.7; position: relative; z-index: 2; }
+      .d-c-title {
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(2rem, 5.2vw, 4rem);
+        font-weight: 700; color: var(--cream); text-align: center; line-height: 1.1;
+        position: relative; z-index: 2;
+      }
+      .d-c-title em { display: block; font-style: italic; color: var(--gold-light); font-size: 0.58em; font-weight: 400; margin-top: 0.25em; }
+      .d-c-rule { width: 38%; height: 1px; background: linear-gradient(to right, transparent, var(--gold), transparent); margin: 1em auto; position: relative; z-index: 2; }
+      .d-c-sub { font-style: italic; font-size: clamp(0.66rem, 1.3vw, 0.92rem); color: var(--gold-pale); text-align: center; opacity: 0.72; line-height: 1.7; position: relative; z-index: 2; }
+      .d-c-hint {
+        position: absolute; bottom: 6%; left: 50%; transform: translateX(-50%);
+        display: flex; align-items: center; gap: 0.4em; white-space: nowrap;
+        color: var(--gold); font-size: clamp(0.5rem, 1vw, 0.7rem);
+        letter-spacing: 0.22em; text-transform: uppercase; opacity: 0.45;
+        animation: nudge 2.2s ease-in-out infinite; z-index: 2;
+      }
+      @keyframes nudge { 0%,100%{transform:translateX(-50%);} 50%{transform:translateX(calc(-50% + 7px));} }
+
+      .d-nav { display: flex; align-items: center; gap: 2em; margin-top: 1.8em; position: relative; z-index: 5; }
+      .d-nav-btn {
+        background: none; border: 1px solid rgba(201,168,76,0.38); color: var(--gold);
+        font-size: 1rem; padding: 0.45em 1.2em; cursor: pointer;
+        font-family: 'Cormorant Garamond', serif; letter-spacing: 0.15em;
+        transition: all 0.3s; border-radius: 2px;
+      }
+      .d-nav-btn:hover { background: rgba(201,168,76,0.1); }
+      .d-nav-btn:disabled { opacity: 0.18; cursor: default; }
+      .d-indicator { color: var(--gold-pale); font-size: 0.78rem; letter-spacing: 0.2em; opacity: 0.45; }
+      .d-hint { color: var(--gold-pale); font-style: italic; font-size: 0.68rem; opacity: 0.28; margin-top: 0.7em; }
+
+      .dots { display: none; }
+    }
+
+    .book-wrap { display: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .slides, .page-flip { transition: none; }
+      .dust span, .c-hint, .d-c-hint { animation: none; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="dust" id="dust"></div>
+
+<!-- MOBILE: Swipe up slider -->
+<div class="slider" id="slider">
+  <div class="slides" id="slides">
+
+    <!-- Page 1: Cover -->
+    <div class="slide slide-cover">
+      <div class="c-ornament">✦ ✦ ✦</div>
+      <div class="c-title">Happy<em>Father's Day</em></div>
+      <div class="c-rule"></div>
+      <div class="c-sub">To every father who gives quietly<br>and loves without condition</div>
+      <div class="c-hint">
+        <div class="arrow">↑</div>
+        Swipe up
+      </div>
+    </div>
+
+    <!-- Page 2: Bible Verse -->
+    <div class="slide slide-verse">
+      <div class="slide-num">01 · Scripture</div>
+      <div class="verse-big-quote">"</div>
+      <div class="verse-text">"The righteous man walks in his integrity;<br>his children are blessed after him."</div>
+      <div class="verse-ref">— Proverbs 20:7</div>
+      <div class="verse-rule"></div>
+      <div class="verse-note">A father's integrity becomes<br>his greatest gift.</div>
+    </div>
+
+    <!-- Page 3: Quote -->
+    <div class="slide slide-quote">
+      <div class="slide-num">02 · A Word for Fathers</div>
+      <div class="qmark">"</div>
+      <div class="quote-text">A father's love is often shown not through words, but through the sacrifices he makes, the responsibilities he carries, and the unwavering support he gives every day. He works tirelessly to provide, protect, and guide his family, putting their needs before his own without expecting anything in return. His strength, wisdom, and dedication leave a lasting impact that continues to shape the lives of those he loves.</div>
+      <div class="quote-rule"></div>
+      <div class="quote-footer">Happy Father's Day</div>
+    </div>
+
+  </div>
+
+  <!-- Dot indicators -->
+  <div class="dots" id="dots">
+    <div class="dot active"></div>
+    <div class="dot"></div>
+    <div class="dot"></div>
+  </div>
+</div>
+
+<!-- DESKTOP: Book flip -->
+<div class="book-wrap" id="bookWrap">
+  <div class="book-scene">
+    <div class="book">
+      <div class="spread">
+        <div class="spread-left">
+          <div class="d-verse-text">"The righteous man walks in his integrity;<br>his children are blessed after him."</div>
+          <div class="d-verse-ref">— Proverbs 20:7</div>
+          <div class="d-verse-rule"></div>
+          <div class="d-verse-note">A father's integrity becomes<br>his greatest gift.</div>
+        </div>
+        <div class="spread-right">
+          <div class="d-qmark">"</div>
+          <div class="d-quote-text">A father's love is often shown not through words, but through the sacrifices he makes, the responsibilities he carries, and the unwavering support he gives every day. He works tirelessly to provide, protect, and guide his family, putting their needs before his own without expecting anything in return. His strength, wisdom, and dedication leave a lasting impact that continues to shape the lives of those he loves.</div>
+          <div class="d-quote-rule"></div>
+          <div class="d-quote-footer">Happy Father's Day</div>
+        </div>
+        <div class="spread-spine"></div>
+      </div>
+      <div class="page-flip" id="pageFlip">
+        <div class="page-front">
+          <div class="d-c-ornament">✦ ✦ ✦</div>
+          <div class="d-c-title">Happy<em>Father's Day</em></div>
+          <div class="d-c-rule"></div>
+          <div class="d-c-sub">To every father who gives quietly<br>and loves without condition</div>
+          <div class="d-c-hint">Turn the page <span>›</span></div>
+        </div>
+        <div class="page-back"></div>
+      </div>
+    </div>
+  </div>
+  <div class="d-nav">
+    <button class="d-nav-btn" id="prevBtn" disabled>‹ Cover</button>
+    <span class="d-indicator" id="indicator">Page 1 of 2</span>
+    <button class="d-nav-btn" id="nextBtn">Next ›</button>
+  </div>
+  <div class="d-hint">Swipe left to turn · Swipe right to go back</div>
+</div>
+
+<script>
+  // Dust
+  const dust = document.getElementById('dust');
+  for (let i = 0; i < 28; i++) {
+    const s = document.createElement('span');
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.animationDuration = (9 + Math.random() * 14) + 's';
+    s.style.animationDelay = (Math.random() * 16) + 's';
+    dust.appendChild(s);
+  }
+
+  // ── MOBILE swipe up ──
+  const slidesEl = document.getElementById('slides');
+  const dotsEl = document.getElementById('dots').children;
+  let current = 0;
+  const total = 3;
+
+  function goTo(n) {
+    current = Math.max(0, Math.min(total - 1, n));
+    slidesEl.style.transform = `translateY(-${current * 100}vh)`;
+    Array.from(dotsEl).forEach((d, i) => d.classList.toggle('active', i === current));
+  }
+
+  let touchStartY = null;
+  document.addEventListener('touchstart', e => { touchStartY = e.touches[0].clientY; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    if (touchStartY === null) return;
+    const dy = e.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dy) > 40) {
+      if (dy < 0) goTo(current + 1);
+      else goTo(current - 1);
+    }
+    touchStartY = null;
+  });
+
+  // Keyboard arrows too
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowRight') goTo(current + 1);
+    if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') goTo(current - 1);
+  });
+
+  // ── DESKTOP book flip ──
+  const pageFlip  = document.getElementById('pageFlip');
+  const nextBtn   = document.getElementById('nextBtn');
+  const prevBtn   = document.getElementById('prevBtn');
+  const indicator = document.getElementById('indicator');
+  let opened = false;
+
+  function openBook() {
+    if (opened) return;
+    opened = true;
+    pageFlip.classList.add('turning');
+    nextBtn.disabled = true; prevBtn.disabled = false;
+    indicator.textContent = 'Page 2 of 2';
+  }
+  function closeBook() {
+    if (!opened) return;
+    opened = false;
+    pageFlip.classList.remove('turning');
+    nextBtn.disabled = false; prevBtn.disabled = true;
+    indicator.textContent = 'Page 1 of 2';
+  }
+
+  if (nextBtn) nextBtn.addEventListener('click', openBook);
+  if (prevBtn) prevBtn.addEventListener('click', closeBook);
+  if (pageFlip) pageFlip.addEventListener('click', () => { if (!opened) openBook(); });
+</script>
+</body>
+</html>
